@@ -1,0 +1,287 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Angel Sandoval Portfolio — 100% AWS Free Tier Serverless Stack
+  (Private S3 + CloudFront OAC + FastAPI on ARM64 Lambda Function URL + DynamoDB Provisioned 5/5 Always Free)
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: production
+    AllowedValues: [production, staging]
+    Description: Deployment environment tag.
+
+  CustomDomainName:
+    Type: String
+    Default: ""
+    Description: Optional custom domain (e.g. angelsandoval.dev). Leave empty to use the free CloudFront domain.
+
+  AcmCertificateArn:
+    Type: String
+    Default: ""
+    Description: Optional ACM certificate ARN in us-east-1 (required only when CustomDomainName is set).
+
+  SesFromEmail:
+    Type: String
+    Default: ""
+    Description: Optional verified Amazon SES sender email for contact notifications (leave empty to store in DynamoDB only).
+
+  SesToEmail:
+    Type: String
+    Default: langel.sand@gmail.com
+    Description: Destination email for optional Amazon SES contact form notifications.
+
+Conditions:
+  HasCustomDomain: !And
+    - !Not [!Equals [!Ref CustomDomainName, ""]]
+    - !Not [!Equals [!Ref AcmCertificateArn, ""]]
+  HasSesEnabled: !Not [!Equals [!Ref SesFromEmail, ""]]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures:
+      - arm64
+    MemorySize: 256
+    Timeout: 10
+    Tracing: PassThrough
+
+Resources:
+  # ---------------------------------------------------------------------------
+  # 1. Private S3 Bucket for Vite/React Static SPA (Block Public Access + OAC)
+  # ---------------------------------------------------------------------------
+  PortfolioSiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  PortfolioOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-s3-oac"
+        Description: Origin Access Control for private portfolio static assets bucket
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  PortfolioSiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PortfolioSiteBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudFrontServicePrincipalReadOnly
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${PortfolioSiteBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${PortfolioDistribution}"
+
+  # ---------------------------------------------------------------------------
+  # 2. DynamoDB Single-Table Store (PROVISIONED 5 RCU / 5 WCU = Always Free)
+  # ---------------------------------------------------------------------------
+  PortfolioTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-data"
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expires_at
+        Enabled: true
+
+  # ---------------------------------------------------------------------------
+  # 3. CloudWatch LogGroup with 7-day retention (Always Free safe)
+  # ---------------------------------------------------------------------------
+  PortfolioApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-api"
+      RetentionInDays: 7
+
+  # ---------------------------------------------------------------------------
+  # 4. FastAPI Serverless Backend on AWS Lambda (Always Free 1M reqs/mo)
+  # ---------------------------------------------------------------------------
+  PortfolioApiFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: PortfolioApiLogGroup
+    Metadata:
+      BuildMethod: makefile
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-api"
+      CodeUri: ../
+      Handler: src.api.lambda_handler.handler
+      Description: FastAPI + Mangum serverless backend for portfolio contact & telemetry APIs
+      Environment:
+        Variables:
+          APP_ENV: !Ref EnvironmentName
+          DYNAMODB_TABLE_NAME: !Ref PortfolioTable
+          SES_FROM_EMAIL: !Ref SesFromEmail
+          SES_TO_EMAIL: !Ref SesToEmail
+          CONTACT_RATE_LIMIT_PER_HOUR: "5"
+          CORS_ALLOW_ORIGINS: !If
+            - HasCustomDomain
+            - !Sub "https://${CustomDomainName}"
+            - "*"
+      FunctionUrlConfig:
+        AuthType: NONE
+      Policies:
+        - Statement:
+            - Sid: PortfolioTableReadWrite
+              Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:UpdateItem
+                - dynamodb:Query
+              Resource: !GetAtt PortfolioTable.Arn
+        - !If
+          - HasSesEnabled
+          - Statement:
+              - Sid: OptionalSesNotification
+                Effect: Allow
+                Action:
+                  - ses:SendEmail
+                Resource: "*"
+          - !Ref AWS::NoValue
+
+  # ---------------------------------------------------------------------------
+  # 5. CloudFront Function for SPA Routing (2M invocations/mo Always Free)
+  # ---------------------------------------------------------------------------
+  SpaRewriteFunction:
+    Type: AWS::CloudFront::Function
+    Properties:
+      Name: !Sub "${AWS::StackName}-spa-rewrite"
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Rewrite extensionless non-API routes to /index.html for React SPA
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          var uri = request.uri;
+          if (uri.startsWith('/api/')) {
+            return request;
+          }
+          if (uri.endsWith('/')) {
+            request.uri += 'index.html';
+          } else if (!uri.includes('.')) {
+            request.uri = '/index.html';
+          }
+          return request;
+        }
+
+  # ---------------------------------------------------------------------------
+  # 6. CloudFront Distribution (Always Free: 1 TB transfer + 10M requests/mo)
+  #    Routes /* -> Private S3 (OAC) and /api/* -> FastAPI Lambda Function URL
+  # ---------------------------------------------------------------------------
+  PortfolioDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub "${AWS::StackName} — S3 SPA + FastAPI Lambda Function URL"
+        DefaultRootObject: index.html
+        PriceClass: PriceClass_100
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        Aliases: !If
+          - HasCustomDomain
+          - - !Ref CustomDomainName
+          - !Ref AWS::NoValue
+        ViewerCertificate: !If
+          - HasCustomDomain
+          - AcmCertificateArn: !Ref AcmCertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
+        Origins:
+          - Id: S3StaticOrigin
+            DomainName: !GetAtt PortfolioSiteBucket.RegionalDomainName
+            OriginAccessControlId: !Ref PortfolioOriginAccessControl
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+          - Id: LambdaApiOrigin
+            DomainName: !Select
+              - 2
+              - !Split ["/", !GetAtt PortfolioApiFunctionUrl.FunctionUrl]
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols:
+                - TLSv1.2
+        DefaultCacheBehavior:
+          TargetOriginId: S3StaticOrigin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          # AWS Managed CachingOptimized
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          # AWS Managed SecurityHeadersPolicy
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+          FunctionAssociations:
+            - EventType: viewer-request
+              FunctionARN: !GetAtt SpaRewriteFunction.FunctionARN
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: LambdaApiOrigin
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            # AWS Managed CachingDisabled
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            # AWS Managed AllViewerExceptHostHeader
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+
+Outputs:
+  PortfolioUrl:
+    Description: Public HTTPS URL served by Amazon CloudFront
+    Value: !If
+      - HasCustomDomain
+      - !Sub "https://${CustomDomainName}"
+      - !Sub "https://${PortfolioDistribution.DomainName}"
+
+  CloudFrontDistributionId:
+    Description: CloudFront Distribution ID (used by CI/CD for cache invalidation)
+    Value: !Ref PortfolioDistribution
+
+  StaticBucketName:
+    Description: Private S3 bucket holding compiled frontend/dist assets
+    Value: !Ref PortfolioSiteBucket
+
+  ApiLambdaFunctionUrl:
+    Description: Direct AWS Lambda Function URL (also proxied same-origin via CloudFront /api/*)
+    Value: !GetAtt PortfolioApiFunctionUrl.FunctionUrl
+
+  DynamoDBTableName:
+    Description: Always-Free DynamoDB table storing contact inquiries and telemetry counters
+    Value: !Ref PortfolioTable

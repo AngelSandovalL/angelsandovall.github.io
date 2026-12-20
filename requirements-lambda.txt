@@ -1,0 +1,4 @@
+# Minimal AWS Lambda dependency set (boto3 is preinstalled in AWS Lambda Python 3.12 runtime)
+fastapi>=0.111.0,<1.0.0
+pydantic>=2.7.0,<3.0.0
+mangum>=0.18.0,<1.0.0

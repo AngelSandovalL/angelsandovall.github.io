@@ -1,0 +1,99 @@
+name: Deploy to AWS Free Tier (SAM + S3 + CloudFront)
+
+on:
+  workflow_dispatch:
+    inputs:
+      stack_name:
+        description: CloudFormation / SAM stack name
+        required: true
+        default: angel-sandoval-portfolio
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+
+jobs:
+  deploy:
+    name: Build & Deploy Serverless Portfolio to AWS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up AWS SAM CLI
+        uses: aws-actions/setup-sam@v2
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Validate content & run backend tests
+        run: |
+          pip install -r requirements.txt
+          python -m src.scripts.validate_content
+          pytest -v
+
+      - name: Build React/Vite production bundle
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build AWS SAM Lambda package (ARM64 container)
+        run: sam build --template-file infra/template.yaml --use-container
+
+      - name: Deploy AWS SAM stack
+        run: |
+          sam deploy \
+            --stack-name "${{ inputs.stack_name || 'angel-sandoval-portfolio' }}" \
+            --region "${{ env.AWS_REGION }}" \
+            --capabilities CAPABILITY_IAM \
+            --resolve-s3 \
+            --no-confirm-changeset \
+            --no-fail-on-empty-changeset \
+            --parameter-overrides "EnvironmentName=production"
+
+      - name: Sync frontend/dist to private S3 bucket with optimal Cache-Control
+        run: |
+          STACK="${{ inputs.stack_name || 'angel-sandoval-portfolio' }}"
+          BUCKET=$(aws cloudformation describe-stacks --stack-name "$STACK" --query "Stacks[0].Outputs[?OutputKey=='StaticBucketName'].OutputValue" --output text)
+          DIST_ID=$(aws cloudformation describe-stacks --stack-name "$STACK" --query "Stacks[0].Outputs[?OutputKey=='CloudFrontDistributionId'].OutputValue" --output text)
+          URL=$(aws cloudformation describe-stacks --stack-name "$STACK" --query "Stacks[0].Outputs[?OutputKey=='PortfolioUrl'].OutputValue" --output text)
+
+          # Hashed immutable JS/CSS assets (1 year edge cache — minimizes S3 GETs)
+          aws s3 sync frontend/dist "s3://$BUCKET" \
+            --delete \
+            --exclude "index.html" \
+            --exclude "assets/docs/*" \
+            --cache-control "public, max-age=31536000, immutable"
+
+          # PDFs: 1 day cache so CV updates propagate cleanly
+          aws s3 sync frontend/dist/assets/docs "s3://$BUCKET/assets/docs" \
+            --cache-control "public, max-age=86400"
+
+          # index.html: always revalidate
+          aws s3 cp frontend/dist/index.html "s3://$BUCKET/index.html" \
+            --cache-control "no-cache, no-store, must-revalidate"
+
+          # Single wildcard invalidation (first 1,000 paths/month are FREE on CloudFront)
+          aws cloudfront create-invalidation \
+            --distribution-id "$DIST_ID" \
+            --paths "/index.html" "/assets/docs/*"
+
+          echo "Deployed successfully to: $URL"

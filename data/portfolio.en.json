@@ -1,0 +1,466 @@
+{
+  "meta": {
+    "lang": "en",
+    "page_title": "Angel Sandoval | Power BI Developer · BI & Microsoft Fabric",
+    "site_name": "Angel Sandoval",
+    "description": "Professional portfolio of Luis Angel Sandoval Lopez — Power BI Developer specializing in Business Intelligence, Microsoft Fabric, dimensional modeling, SQL/T-SQL, and Medallion Data Warehouses.",
+    "cv_path": "/assets/docs/CV_Angel_Sandoval_EN.pdf",
+    "footer_text": "Luis Angel Sandoval Lopez · Hosted on AWS Free Tier (S3 + CloudFront + FastAPI Lambda)"
+  },
+  "nav": {
+    "about": "Profile",
+    "impact": "Metrics",
+    "experience": "Experience",
+    "projects": "Projects",
+    "education": "Education",
+    "contact": "Contact",
+    "download_cv": "Download CV"
+  },
+  "hero": {
+    "badge": "Open to BI & Data Engineering opportunities",
+    "greeting": "Hi, I'm",
+    "name": "Luis Angel Sandoval Lopez",
+    "role": "Power BI Developer | BI & Microsoft Fabric",
+    "tagline": "Computer Systems Engineer with 6 years of experience turning operational data into Star Schema models, Microsoft Fabric Medallion Data Warehouses, and high-impact version-controlled Power BI (.pbip) solutions.",
+    "location": "Tecámac, State of Mexico, Mexico",
+    "availability": "Growing into Data Engineering",
+    "cta_projects": "Explore Projects & Case Studies",
+    "cta_contact": "Get in Touch",
+    "cta_cv": "Download CV (PDF)",
+    "links": {
+      "email": "langel.sand@gmail.com",
+      "github": "https://github.com/AngelSandovalL",
+      "linkedin": "https://linkedin.com/in/angel-sandoval-76a806137"
+    }
+  },
+  "kpis": [
+    {
+      "value": "−98%",
+      "label": "Report Turnaround",
+      "detail": "Cut from ~2 hours manual work to <2 minutes self-service in Power BI"
+    },
+    {
+      "value": "20M+",
+      "label": "Incremental Rows Loaded",
+      "detail": "17 tables migrated from Azure SQL to Microsoft Fabric via Merge"
+    },
+    {
+      "value": "47",
+      "label": "Locations Analyzed",
+      "detail": "45+ active users consuming PBIP models across 2 tenants"
+    },
+    {
+      "value": "6 yrs",
+      "label": "BI & Data Experience",
+      "detail": "Restaurant, HR, logistics, and reinsurance sectors"
+    }
+  ],
+  "about": {
+    "title": "Professional Profile",
+    "subtitle": "Bridging business rules, analytical modeling, and modern data architectures.",
+    "summary": "Computer Systems Engineer and Power BI Developer with 6 years of experience in Business Intelligence and data analysis across the restaurant, HR, and logistics sectors. Strong command of Power BI, DAX, Power Query, and SQL/T-SQL, with proven experience in dimensional data modeling, Row-Level Security (RLS), data quality auditing, and Power BI Service administration. Hands-on experience building Microsoft Fabric Data Warehouses, deployment pipelines, and ETL migrations from Azure Data Factory, alongside Power Platform apps. English B2.",
+    "pillars": [
+      {
+        "icon": "bar-chart",
+        "title": "Self-Service BI (.pbip)",
+        "description": "Git-versioned multi-page reports, custom business-rule DAX metrics, and semantic model governance in Power BI Service."
+      },
+      {
+        "icon": "layers",
+        "title": "Data Warehousing & Fabric",
+        "description": "Medallion raw, stg, and gold layers in T-SQL, Merge incremental loads, external API ingestion, and automated CI/CD promotion."
+      },
+      {
+        "icon": "shield",
+        "title": "Data Quality & RLS",
+        "description": "SQL source-data validation audits to catch upstream anomalies early and hierarchical Row-Level Security protecting sensitive data."
+      }
+    ]
+  },
+  "analytics": {
+    "title": "Impact & Competency Snapshot",
+    "subtitle": "Interactive overview of my technical evolution, domain depth, and quantified delivery outcomes.",
+    "radar_title": "Technical Depth by Domain",
+    "radar_subtitle": "Production proficiency across core BI and Data Engineering areas (0–100)",
+    "domain_radar": [
+      { "domain": "Power BI & DAX", "score": 96 },
+      { "domain": "Star Schema Modeling", "score": 94 },
+      { "domain": "SQL / T-SQL", "score": 90 },
+      { "domain": "Microsoft Fabric", "score": 85 },
+      { "domain": "RLS & Data Quality", "score": 92 },
+      { "domain": "Python & Web/API", "score": 76 }
+    ],
+    "impact_title": "Production Delivery Scale",
+    "impact_subtitle": "Measured scope and impact across real-world deployments",
+    "impact_metrics": [
+      { "name": "BI turnaround cut (%)", "value": 98, "unit": "%" },
+      { "name": "Receiving team saved (%)", "value": 60, "unit": "%" },
+      { "name": "Fabric DW tables", "value": 50, "unit": "tables" },
+      { "name": "Locations served", "value": 47, "unit": "sites" },
+      { "name": "Merge tables (20M+ rows)", "value": 17, "unit": "tables" },
+      { "name": "Fabric CI/CD objects", "value": 12, "unit": "obj." }
+    ],
+    "progression_title": "Career Progression by Focus Area (2014 – 2026)",
+    "progression_subtitle": "From quality & plant operations to Microsoft Fabric Medallion architectures",
+    "career_progression": [
+      { "stage": "2014–2020", "label": "Quality & Ops", "bi": 20, "dataEng": 10, "ops": 90 },
+      { "stage": "2020–2022", "label": "Logistics BI", "bi": 72, "dataEng": 35, "ops": 80 },
+      { "stage": "2022–2024", "label": "People Analytics", "bi": 88, "dataEng": 55, "ops": 45 },
+      { "stage": "2024–Now", "label": "Fabric & BI Dev", "bi": 96, "dataEng": 86, "ops": 50 }
+    ],
+    "legend": {
+      "bi": "BI & Analytics",
+      "dataEng": "Data Engineering",
+      "ops": "Operations & Process"
+    }
+  },
+  "skills": {
+    "title": "Technical Stack & Tooling",
+    "subtitle": "Technologies applied in production BI, data engineering, and process automation.",
+    "all_label": "All",
+    "categories": [
+      {
+        "id": "bi",
+        "label": "BI & Data Modeling",
+        "items": [
+          "Power BI Desktop",
+          "Power BI Service",
+          "PBIP Projects",
+          "DAX",
+          "Power Query (M)",
+          "Dimensional Modeling (Star Schema)",
+          "Row-Level Security (RLS)",
+          "Data Storytelling"
+        ]
+      },
+      {
+        "id": "data",
+        "label": "Data & Microsoft Fabric",
+        "items": [
+          "SQL",
+          "T-SQL (Stored Procedures)",
+          "Microsoft Fabric Data Warehouse",
+          "Fabric Copy Job (Merge)",
+          "Fabric Dataflows",
+          "Fabric Deployment Pipelines",
+          "Medallion Architecture (raw/stg/gold)",
+          "Azure SQL",
+          "Azure Data Factory",
+          "Data Quality & Auditing"
+        ]
+      },
+      {
+        "id": "power_platform",
+        "label": "Power Platform",
+        "items": [
+          "Power Apps",
+          "Power Automate",
+          "SharePoint"
+        ]
+      },
+      {
+        "id": "dev_cloud",
+        "label": "Dev, Cloud & ERP",
+        "items": [
+          "Git / GitHub",
+          "Python",
+          "FastAPI",
+          "React / TypeScript",
+          "AWS Free Tier (S3, CloudFront, Lambda, DynamoDB)",
+          "Advanced Excel",
+          "Microsoft Dynamics 365 (User)",
+          "SAP (User)"
+        ]
+      },
+      {
+        "id": "languages",
+        "label": "Languages",
+        "items": [
+          "Spanish (Native)",
+          "English (B2 — Upper-Intermediate)"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "title": "Professional Experience",
+    "subtitle": "6 years in analytics and Business Intelligence backed by 6 years in industrial quality and operations.",
+    "highlight_label": "Key Impact",
+    "earlier_toggle_show": "Show earlier Quality & Operations experience (2014 – 2020)",
+    "earlier_toggle_hide": "Hide earlier experience (2014 – 2020)",
+    "roles": [
+      {
+        "title": "Power BI Developer",
+        "company": "Quark Intel",
+        "location": "Mexico City",
+        "period": "Feb 2024 – Present",
+        "sector": "Restaurant Industry & BI Consulting",
+        "highlight": "Cut report turnaround from ~2 hours to under 2 minutes (−98%) for 45+ users across 47 locations and built the Medallion DW migration (20M+ rows) in Microsoft Fabric.",
+        "stack": ["Power BI (PBIP)", "DAX", "Microsoft Fabric", "T-SQL", "Azure SQL", "ADF", "Power Apps", "Power Automate"],
+        "achievements": [
+          "Cut report turnaround from ~2 hours to under 2 minutes (−98%) for 45+ users across 47 locations by replacing a manual process with self-service dashboards in Power BI Service.",
+          "Designed and built 6+ multi-page PBIP reports with custom business-rule metrics for 2 tenants (operations, P&L, marketing, margin, servers, service times, and customer satisfaction from Google, Uber, and TripAdvisor).",
+          "Designed a multi-criteria weighting model (margin, volume, or sales amount) to recommend top products and segment diners by consumption patterns, used by owners of 40+ locations.",
+          "Automated the promotion of 12+ objects (Data Warehouses, pipelines, dataflows, reports, and semantic models) across dev, test, and prod using Microsoft Fabric deployment pipelines.",
+          "In the migration from Azure (Data Factory and Azure SQL) to Microsoft Fabric, built the raw, stg, and gold layers of the new Data Warehouse with 45–50 tables in T-SQL and stored procedures covering 5 migrated load processes.",
+          "Implemented incremental loading of 20M+ rows across 17 tables from Azure SQL to Fabric with a Merge-mode Copy job, solving TIME column incompatibilities via conversion views.",
+          "Set up data ingestion from external APIs (Uber and Google Maps) with Microsoft Fabric pipelines, bringing order reviews and ratings into the analytics model.",
+          "Built from scratch a Power Apps app with Power Automate flows on SharePoint for a reinsurance client (used by 15+ users since go-live), centralizing digital records with access controls.",
+          "Detected and documented source data inconsistencies (such as duplicate keys in ticket details) via SQL validations and administer Power BI Service."
+        ]
+      },
+      {
+        "title": "Analytics Associate",
+        "company": "AgileThought",
+        "location": "Mexico City",
+        "period": "Nov 2022 – Feb 2024",
+        "sector": "Technology & People Analytics",
+        "highlight": "3-tier hierarchical Row-Level Security governance protecting sensitive HR data for 1,500+ employees across leadership and guild managers.",
+        "stack": ["Power BI", "DAX", "Power Query", "SQL", "RLS", "Paylocity", "Excel"],
+        "achievements": [
+          "Built 2 multi-page People Analytics dashboards in Power BI (headcount, attrition, hires, terminations, and engagement) used by the HR Director and 3 People managers.",
+          "Protected data for 1,500+ employees by implementing Row-Level Security (RLS) with 3 hierarchical access levels (full, by guild, and by team).",
+          "Validated attrition and hiring data from Paylocity weekly, detecting inconsistencies and coordinating fixes with each responsible area.",
+          "Documented analysis processes and security architecture for team knowledge transfer."
+        ]
+      },
+      {
+        "title": "Logistics Analyst",
+        "company": "Grupo Juguetron",
+        "location": "Tultitlán, Mexico",
+        "period": "Oct 2020 – Nov 2022",
+        "sector": "Retail & Supply Chain",
+        "highlight": "Reduced the receiving team by 60% (5 to 2 staff) through capacity modeling and replaced 8 siloed Excel workbooks with centralized Microsoft Dynamics 365 data.",
+        "stack": ["Power BI", "DAX", "Power Query", "Dynamics 365", "Advanced Excel"],
+        "achievements": [
+          "Tracked 5+ KPIs for receiving, shipping, warehouse, and e-commerce with Power BI and Excel dashboards (picking times, units received/shipped, incidents, response times, and supplier development).",
+          "Reduced the receiving team from 5 to 2 people (−60%) through a capacity analysis based on product size, weight, and type, reassigning staff to higher-workload areas such as shipping.",
+          "Replaced 8 isolated Excel files with centralized data in Microsoft Dynamics 365 and Power Query, driving ERP adoption across the 5 main supply chain areas.",
+          "Mapped and improved operational processes, introduced workstation performance KPIs, and monitored supplier contracts."
+        ]
+      }
+    ],
+    "earlier_experience": {
+      "title": "Earlier Experience — Quality & Operations",
+      "period": "2014 – 2020",
+      "summary": "6 years of progressive plant-floor and quality assurance experience: Quality Inspector (Eximagen-Promoline, EVSA), Management & Quality Assistant (Alimentos Susalia), and Warehouse Supervisor (Don't Worry). Mil-Std inspections, GMP and HACCP compliance, quality KPIs, and SAP inventory management."
+    }
+  },
+  "projects": {
+    "title": "Featured Projects & Case Studies",
+    "subtitle": "Public open-source repositories with inspectable code alongside NDA-safe enterprise production case studies.",
+    "filter_all": "All",
+    "filter_public": "Open Source / Public",
+    "filter_enterprise": "Enterprise Case Studies (NDA)",
+    "public_badge": "Public Repository",
+    "nda_badge": "Enterprise Case · NDA",
+    "view_code": "View Code on GitHub",
+    "view_deliverables": "View Deliverables / Demo",
+    "view_details": "View Architecture",
+    "nda_note": "Real production metrics shared in anonymized form to respect client confidentiality.",
+    "items": [
+      {
+        "id": "valorscout-pro",
+        "visibility": "public",
+        "category": "Full-Stack & Data Engineering",
+        "title": "ValorScout Pro — Competitive Analytics & Medallion ETL",
+        "subtitle": "FastAPI + React/TypeScript + SQLite Medallion (Bronze/Silver/Gold)",
+        "summary": "Full-stack analytics companion platform combining a deterministic Medallion ETL pipeline, role-weighted 10-player Impact Score grading, Empirical Bayes 4-quadrant mastery matrix, and multi-account progression tracking.",
+        "problem": "Raw Riot Match-V5 and timeline payloads are noisy and heavily rate-limited; computing reliable performance diagnostics required offline-reprocessable storage and a responsive interactive UI.",
+        "architecture": [
+          "Immutable Bronze layer (raw_matches, raw_timelines) fed by a rate-limited HTTP client with automatic 429 backoff.",
+          "Normalized Silver layer computing @14m lane differentials, roam-zone heuristics, and 0–100 role-weighted Impact Scores.",
+          "Gold layer with 6 SQL views backing a 16-endpoint FastAPI REST backend and React 18 + TypeScript + Tailwind + Recharts SPA."
+        ],
+        "metrics": [
+          { "label": "Data Model", "value": "13 tables + 6 views" },
+          { "label": "REST API", "value": "16 FastAPI endpoints" },
+          { "label": "Statistical Engine", "value": "Empirical Bayes" }
+        ],
+        "stack": ["Python", "FastAPI", "SQLite / SQL", "React 18", "TypeScript", "Tailwind CSS", "Recharts", "pytest"],
+        "repo_url": "https://github.com/AngelSandovalL/valorscout-pro",
+        "demo_url": null,
+        "accent": "amber"
+      },
+      {
+        "id": "workforce-2025",
+        "visibility": "public",
+        "category": "BI & People Analytics",
+        "title": "Workforce 2025 — Talent Retention Strategies",
+        "subtitle": "6-Page Executive Power BI Dashboard · Star Schema · Versioned DAX & M",
+        "summary": "End-to-end 10-year HR attrition diagnosis (2015–2024) built on a normalized Star Schema with advanced iterative DAX measures, a departmental Risk Matrix, decomposition trees, and Git-versioned .dax and .pq scripts.",
+        "problem": "Initial leadership assumptions blamed natural voluntary attrition; management needed root-cause clarity across demographics, tenure, geography, and decade-long trends.",
+        "architecture": [
+          "Transformed flat CSV source into a normalized Star Schema: 2 fact tables (F_Employee_History, F_Headcount) and 4 dimensions.",
+          "Iterative AVERAGEX annual headcount DAX measures plus a dynamic Risk Matrix classifying departments into Danger, Warning, Stable, and Safe zones.",
+          "6-page executive dashboard featuring drill-through, Ribbon Charts, and Decomposition Trees with version-controlled DAX and M scripts."
+        ],
+        "metrics": [
+          { "label": "Time Horizon", "value": "10 yrs (2015–2024)" },
+          { "label": "Key Discovery", "value": "142 layoffs in 2023" },
+          { "label": "Gender Disparity", "value": "79% female exits" }
+        ],
+        "stack": ["Power BI", "DAX", "Power Query (M)", "Star Schema", "HR Analytics", "Git"],
+        "repo_url": "https://github.com/AngelSandovalL/Workforce_2025_Retention_Strategies",
+        "demo_url": "https://drive.google.com/drive/folders/1Wl1ueGIWtsytB2WoQBot4RKdV7448Yqv?usp=sharing",
+        "accent": "sky"
+      },
+      {
+        "id": "fabric-medallion-migration",
+        "visibility": "enterprise",
+        "category": "Data Engineering & Microsoft Fabric",
+        "title": "Microsoft Fabric Medallion DW & CI/CD Migration",
+        "subtitle": "Quark Intel · Azure SQL / ADF → Microsoft Fabric (raw / stg / gold)",
+        "summary": "End-to-end build of a modern Microsoft Fabric Medallion Data Warehouse featuring 20M+ row Merge incremental loads, external API ingestion (Uber & Google Maps), and automated multi-environment CI/CD promotion.",
+        "problem": "Legacy Azure Data Factory and Azure SQL pipelines relied on manual deployments and made integrating external customer-review APIs slow and error-prone.",
+        "architecture": [
+          "Built raw, stg, and gold layers in Microsoft Fabric Data Warehouse with 45–50 tables in T-SQL and stored procedures covering 5 migrated loads.",
+          "Engineered Merge-mode Copy jobs incrementally loading 20M+ rows across 17 tables from Azure SQL, resolving TIME column incompatibilities via conversion views.",
+          "Configured external API ingestion pipelines (Uber, Google Maps) and Fabric Deployment Pipelines automating dev/test/prod promotion across 12+ objects."
+        ],
+        "metrics": [
+          { "label": "Incremental Load", "value": "20M+ rows / 17 tables" },
+          { "label": "Data Warehouse", "value": "45–50 T-SQL tables" },
+          { "label": "Fabric CI/CD", "value": "12+ objects automated" }
+        ],
+        "stack": ["Microsoft Fabric", "T-SQL", "Azure SQL", "Azure Data Factory", "Medallion DW", "Fabric CI/CD", "REST APIs"],
+        "repo_url": null,
+        "demo_url": null,
+        "accent": "emerald"
+      },
+      {
+        "id": "restaurant-bi-suite",
+        "visibility": "enterprise",
+        "category": "BI & Restaurant Analytics",
+        "title": "Multi-Branch Restaurant BI, P&L & Menu Weighting Suite",
+        "subtitle": "Quark Intel · 6+ Multi-Page PBIP Reports · 47 Locations · 2 Tenants",
+        "summary": "Self-service Power BI (.pbip) analytics suite covering operations, P&L, margins, server performance, service times, and customer satisfaction, plus a multi-criteria model for star-product recommendations and diner segmentation.",
+        "problem": "Manual reporting took ~2 hours per request and owners lacked unified visibility into dish profitability, kitchen/service bottlenecks, and online customer sentiment.",
+        "architecture": [
+          "6+ Git-versioned multi-page PBIP reports tailored for 2 tenants and tiered audiences (owners, operations directors, branch managers, kitchen staff).",
+          "Multi-criteria weighting model (margin, volume, sales amount) recommending star menu items and segmenting diners across 40+ branches.",
+          "Integrated Google, Uber, and TripAdvisor review ratings alongside SQL quality validations catching duplicate ticket-detail keys."
+        ],
+        "metrics": [
+          { "label": "Report Turnaround", "value": "2h → <2 min (−98%)" },
+          { "label": "Operational Scope", "value": "47 sites / 45+ users" },
+          { "label": "PBIP Reports", "value": "6+ multi-page" }
+        ],
+        "stack": ["Power BI (PBIP)", "DAX", "Power Query", "SQL", "Power BI Service", "P&L Analytics"],
+        "repo_url": null,
+        "demo_url": null,
+        "accent": "blue"
+      },
+      {
+        "id": "people-analytics-rls",
+        "visibility": "enterprise",
+        "category": "BI & People Analytics",
+        "title": "Enterprise People Analytics & 3-Tier RLS Governance",
+        "subtitle": "AgileThought · 2 Executive Dashboards · 1,500+ Employees Protected",
+        "summary": "Executive People Analytics suite tracking headcount, attrition, hires, and engagement, backed by weekly Paylocity data quality audits and 3-tier hierarchical Row-Level Security.",
+        "problem": "HR leadership and practice managers needed reliable attrition and headcount visibility while strictly isolating confidential employee records across organizational boundaries.",
+        "architecture": [
+          "2 multi-page Power BI dashboards used by the HR Director and 3 People managers.",
+          "3-tier hierarchical Row-Level Security (full, by guild, by team) safeguarding data for 1,500+ employees.",
+          "Weekly Paylocity data integrity audits and formal security/process documentation for team handoff."
+        ],
+        "metrics": [
+          { "label": "Records Protected", "value": "1,500+ employees" },
+          { "label": "RLS Governance", "value": "3 hierarchy tiers" },
+          { "label": "Data Quality", "value": "Weekly Paylocity audit" }
+        ],
+        "stack": ["Power BI", "DAX", "Row-Level Security", "SQL", "Power Query", "Paylocity"],
+        "repo_url": null,
+        "demo_url": null,
+        "accent": "violet"
+      },
+      {
+        "id": "logistics-erp-bi",
+        "visibility": "enterprise",
+        "category": "Logistics & Supply Chain BI",
+        "title": "Supply Chain ERP Consolidation & Receiving Optimization",
+        "subtitle": "Grupo Juguetron · Dynamics 365 + Power BI · −60% Receiving Team",
+        "summary": "Replaced fragmented spreadsheets with centralized Microsoft Dynamics 365 + Power Query pipelines and delivered operational capacity modeling and supply chain KPI dashboards.",
+        "problem": "8 disconnected Excel files slowed down warehouse, receiving, and e-commerce reporting and prevented accurate staffing decisions against incoming SKU volume and weight.",
+        "architecture": [
+          "Consolidated 8 isolated Excel files into Microsoft Dynamics 365 and Power Query feeds across 5 core supply chain areas.",
+          "Delivered 5+ operational KPIs across picking times, units received/shipped, incidents, response times, and supplier scorecards.",
+          "Built a capacity model by product size, weight, and type that reduced the receiving team from 5 to 2 (−60%), reallocating staff to shipping."
+        ],
+        "metrics": [
+          { "label": "Receiving Efficiency", "value": "5 → 2 staff (−60%)" },
+          { "label": "Consolidation", "value": "8 Excels → ERP" },
+          { "label": "Areas Integrated", "value": "5 Supply Chain areas" }
+        ],
+        "stack": ["Power BI", "Power Query", "DAX", "Dynamics 365", "Advanced Excel", "Supply Chain KPIs"],
+        "repo_url": null,
+        "demo_url": null,
+        "accent": "cyan"
+      }
+    ]
+  },
+  "education": {
+    "title": "Education & Certifications",
+    "subtitle": "Computer Systems Engineering foundation paired with modern data platform training.",
+    "degree": {
+      "title": "B.S. in Computer Systems Engineering",
+      "institution": "Universidad Virtual del Estado de Guanajuato (UVEG)",
+      "period": "2021 – 2025",
+      "status": "Degree & professional license obtained",
+      "gpa": "GPA 97.5 / 100"
+    },
+    "certifications_title": "Certifications & Specialized Training",
+    "certifications": [
+      {
+        "title": "Data Fabric & Modern Data Architectures Bootcamp",
+        "issuer": "Código Facilito",
+        "year": "2026"
+      },
+      {
+        "title": "SCRUM Foundation",
+        "issuer": "CertiProf",
+        "year": "2022"
+      },
+      {
+        "title": "Google Cloud Computing Foundations",
+        "issuer": "Google Cloud",
+        "year": "2022"
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let's Talk",
+    "subtitle": "Open to Business Intelligence, Microsoft Fabric, and Data Engineering opportunities as well as technical collaborations.",
+    "direct_title": "Direct Channels",
+    "location_label": "Location",
+    "response_note": "This form posts directly to the FastAPI backend on AWS Lambda + DynamoDB (with automatic email fallback in static-only mode).",
+    "form": {
+      "name_label": "Name",
+      "name_placeholder": "Your name or company",
+      "email_label": "Email address",
+      "email_placeholder": "name@company.com",
+      "subject_label": "Subject",
+      "subject_placeholder": "BI / Microsoft Fabric / Data Engineering inquiry",
+      "message_label": "Message",
+      "message_placeholder": "Tell me about the role, project, or question...",
+      "submit_btn": "Send message",
+      "sending_btn": "Sending...",
+      "success_msg": "Message received! I'll get back to you soon.",
+      "fallback_msg": "The API backend is not active in static-only mode. You can open your email app with your message pre-filled:",
+      "open_mailto_btn": "Open in email app",
+      "error_required": "Please enter your name, a valid email, and a message (at least 10 characters)."
+    }
+  },
+  "ui": {
+    "modal_problem": "Challenge / Context",
+    "modal_architecture": "Architecture & Solution",
+    "modal_metrics": "Quantified Outcomes",
+    "modal_stack": "Tech Stack",
+    "modal_close": "Close",
+    "api_online": "AWS API Online",
+    "api_static": "Static Mode",
+    "theme_light": "Switch to light mode",
+    "theme_dark": "Switch to dark mode",
+    "lang_switch": "Cambiar a Español"
+  }
+}
